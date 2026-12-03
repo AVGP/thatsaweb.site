@@ -7,6 +7,7 @@ pagination:
 permalink: "{{ pager.url }}"
 eleventyComputed:
   title: "{% if pager.pageNumber > 1 %}{{ pager.authorName }} (Page {{ pager.pageNumber }}) // THAT'S A WEBSITE{% else %}{{ pager.authorName }} // THAT'S A WEBSITE{% endif %}"
+  description: "All posts, films, books, and places written by {{ pager.authorName }} on That's a website!"
 ---
 
 <a href="/authors/" class="back-link wobble-hover">All Authors</a>

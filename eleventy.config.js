@@ -74,9 +74,10 @@ function getAuthorsList(collectionApi) {
 }
 
 export default function(eleventyConfig) {
-  // Passthrough copy for stylesheets and assets
+  // Passthrough copy for stylesheets, assets, and raw images (for OG tags)
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/assets");
+  eleventyConfig.addPassthroughCopy("src/images");
 
   // setup image processing
   eleventyConfig.addPlugin(eleventyImageTransformPlugin);
@@ -91,6 +92,32 @@ export default function(eleventyConfig) {
       day: 'numeric',
       timeZone: 'UTC' // Keep date formatting consistent without timezone shifts
     });
+  });
+
+  // ISO date filter for Open Graph article:published_time
+  eleventyConfig.addFilter("isoDate", (dateObj) => {
+    if (!dateObj) return "";
+    const date = typeof dateObj === "string" ? new Date(dateObj) : dateObj;
+    return Number.isNaN(date.getTime()) ? "" : date.toISOString();
+  });
+
+  // Resolve Open Graph image URL from front-matter `image` or first <img> in content
+  eleventyConfig.addFilter("ogImageUrl", (content, explicitImage, siteUrl = "") => {
+    let rawSrc = explicitImage ? String(explicitImage).trim() : "";
+
+    if (!rawSrc && content) {
+      const match = String(content).match(/<img[^>]+src=["']([^"']+)["']/i);
+      if (match && match[1] && !match[1].startsWith("data:")) {
+        rawSrc = match[1].replace(/&amp;/g, "&").trim();
+      }
+    }
+
+    if (!rawSrc) return "";
+    if (/^https?:\/\//i.test(rawSrc)) return rawSrc;
+
+    const cleanBase = String(siteUrl || "").replace(/\/$/, "");
+    const cleanPath = rawSrc.startsWith("/") ? rawSrc : `/${rawSrc}`;
+    return `${cleanBase}${cleanPath}`;
   });
 
   // Author slug filter for links

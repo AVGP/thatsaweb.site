@@ -7,6 +7,7 @@ pagination:
 permalink: "{{ pager.url }}"
 eleventyComputed:
   title: "{% if pager.pageNumber > 1 %}Places (Page {{ pager.pageNumber }}) // THAT'S A WEBSITE{% else %}Places // THAT'S A WEBSITE{% endif %}"
+  description: "Travel notes, photos, and stories from places we've explored on That's a website!"
 ---
 
 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">

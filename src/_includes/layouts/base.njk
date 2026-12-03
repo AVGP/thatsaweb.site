@@ -3,16 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ title or "THAT'S A WEBSITE" }}</title>
-  <meta name="description" content="{{ description or "Vaporwave is back, baby" }}">
+  {% set isPost = tags and ("posts" in tags) %}
+  {% set ogTitle = site.title if page.url == "/" else ((title ~ " | " ~ site.title) if isPost else (title or site.title)) %}
+  {% set ogDescription = description or site.description %}
+  {% set ogUrl = site.url ~ page.url %}
+  {% set ogImage = content | ogImageUrl(image, site.url) %}
+  <title>{{ title or site.title }}</title>
+  <meta name="description" content="{{ ogDescription }}">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/css/style.css">
   <!-- Open Graph -->
-  <meta property="og:type"  content="article">
-  <meta property="og:title" content="{% if page.url == "/" %}{{ site.title }}{% else %}{{ title }} | {{ site.title }}{% endif %}">
-  <meta property="og:description" content="{{ description | default(site.description) }}">
-  <meta property="og:url"   content="{{ site.url }}{{ page.url }}">
-  <meta property="og:image" content="{%if image %}{{ site.url }}{{ image }}{% else %}{{ site.url }}/logo.jpg{% endif %}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:type" content="{% if isPost %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ ogTitle }}">
+  <meta property="og:description" content="{{ ogDescription }}">
+  <meta property="og:url" content="{{ ogUrl }}">
+  {% if isPost and date %}
+  <meta property="article:published_time" content="{{ date | isoDate }}">
+  {% endif %}
+  {% if isPost and author %}
+  <meta property="article:author" content="{{ author }}">
+  {% endif %}
+  {% if ogImage %}
+  <meta property="og:image" content="{{ ogImage }}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ ogImage }}">
+  {% else %}
+  <meta name="twitter:card" content="summary">
+  {% endif %}
+  <meta name="twitter:title" content="{{ ogTitle }}">
+  <meta name="twitter:description" content="{{ ogDescription }}">
   <link rel="alternate" href="/feed.xml" type="application/rss+xml" title="That's an RSS feed">
 </head>
 <body>
