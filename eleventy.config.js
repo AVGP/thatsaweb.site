@@ -74,9 +74,10 @@ function getAuthorsList(collectionApi) {
 }
 
 export default function(eleventyConfig) {
-  // Passthrough copy for stylesheets, assets, and raw images (for OG tags)
+  // Passthrough copy for stylesheets, assets, root favicon, and raw images (for OG tags)
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/assets");
+  eleventyConfig.addPassthroughCopy({ "src/assets/favicon.ico": "favicon.ico" });
   eleventyConfig.addPassthroughCopy("src/images");
 
   // setup image processing
