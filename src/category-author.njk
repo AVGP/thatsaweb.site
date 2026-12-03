@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.categoryAuthorPages
+  size: 1
+  alias: pager
+permalink: "{{ pager.url }}"
+eleventyComputed:
+  title: "{% if pager.pageNumber > 1 %}{{ pager.categoryLabel }} by {{ pager.authorName }} (Page {{ pager.pageNumber }}) // THAT'S A WEBSITE{% else %}{{ pager.categoryLabel }} by {{ pager.authorName }} // THAT'S A WEBSITE{% endif %}"
+  description: "{{ pager.categoryLabel }} written by {{ pager.authorName }} on That's a website!"
+---
+
+<a href="{{ pager.categoryUrl }}" class="back-link wobble-hover">All {{ pager.categoryLabel }}</a>
+
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+  <h2 style="border: none; margin: 0; padding: 0;">{{ pager.categoryHeading }} // {{ pager.authorName }}</h2>
+  <span style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: bold; background: var(--riso-pink); color: white; padding: 0.2rem 0.6rem; border: var(--border-thin);">
+    TOTAL: {{ pager.totalItems }}
+  </span>
+</div>
+
+{% set filterAuthors = pager.categoryAuthors %}
+{% set filterAllUrl = pager.categoryUrl %}
+{% set filterAllCount = pager.categoryTotal %}
+{% set activeAuthorSlug = pager.authorSlug %}
+{% include "partials/author-filter.njk" %}
+
+<div class="posts-grid">
+  {% for post in pager.items %}
+    {% include "partials/post-card.njk" %}
+  {% else %}
+    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; border: var(--border-thick); border-style: dashed;">
+      <p style="font-family: var(--font-mono); font-weight: bold;">NO {{ pager.categoryLabel | upper }} BY {{ pager.authorName }} YET.</p>
+    </div>
+  {% endfor %}
+</div>
+
+{% include "partials/pagination.njk" %}
+
+<div class="halftone-accent"></div>

@@ -41,9 +41,10 @@ function paginateItems(items, pageSize, baseUrl, extra = {}) {
   }));
 }
 
-function getAuthorsList(collectionApi) {
-  const posts = collectionApi.getFilteredByTag("posts");
+function getAuthorsList(collectionApi, tag = "posts", urlPrefix = "/authors/") {
+  const posts = collectionApi.getFilteredByTag(tag);
   const authorMap = new Map();
+  const cleanPrefix = urlPrefix.endsWith("/") ? urlPrefix : `${urlPrefix}/`;
 
   for (const post of posts) {
     const rawAuthor = post.data.author;
@@ -60,7 +61,7 @@ function getAuthorsList(collectionApi) {
         authorMap.set(slug, {
           name,
           slug,
-          url: `/authors/${slug}/`,
+          url: `${cleanPrefix}${slug}/`,
           posts: [],
         });
       }
@@ -72,6 +73,12 @@ function getAuthorsList(collectionApi) {
     a.name.localeCompare(b.name, "en", { sensitivity: "base" })
   );
 }
+
+const CATEGORIES = [
+  { tag: "books", label: "Books", heading: "BOOKS_COLLECTION", baseUrl: "/books/" },
+  { tag: "films", label: "Films", heading: "FILMS_COLLECTION", baseUrl: "/films/" },
+  { tag: "places", label: "Places", heading: "PLACES_COLLECTION", baseUrl: "/places/" },
+];
 
 export default function(eleventyConfig) {
   // Passthrough copy for stylesheets, assets, root favicon, and raw images (for OG tags)
@@ -166,6 +173,50 @@ export default function(eleventyConfig) {
           authorUrl: author.url,
         })
       );
+    }
+    return pages;
+  });
+
+  // Per-category author lists (for author filter bars on books, films, places)
+  for (const cat of CATEGORIES) {
+    eleventyConfig.addCollection(`${cat.tag}Authors`, (collectionApi) => {
+      return getAuthorsList(collectionApi, cat.tag, `${cat.baseUrl}author/`).map((author) => ({
+        name: author.name,
+        slug: author.slug,
+        url: author.url,
+        postCount: author.posts.length,
+      }));
+    });
+  }
+
+  // Paginated category + author pages (e.g. /books/author/martin/, /films/author/eva/page/2/)
+  eleventyConfig.addCollection("categoryAuthorPages", (collectionApi) => {
+    const pages = [];
+    for (const cat of CATEGORIES) {
+      const catPosts = collectionApi.getFilteredByTag(cat.tag);
+      const catAuthors = getAuthorsList(collectionApi, cat.tag, `${cat.baseUrl}author/`);
+      const filterAuthors = catAuthors.map((a) => ({
+        name: a.name,
+        slug: a.slug,
+        url: a.url,
+        postCount: a.posts.length,
+      }));
+
+      for (const author of catAuthors) {
+        pages.push(
+          ...paginateItems(author.posts, PAGE_SIZE, author.url, {
+            categoryTag: cat.tag,
+            categoryLabel: cat.label,
+            categoryHeading: cat.heading,
+            categoryUrl: cat.baseUrl,
+            categoryTotal: catPosts.length,
+            categoryAuthors: filterAuthors,
+            authorName: author.name,
+            authorSlug: author.slug,
+            authorUrl: author.url,
+          })
+        );
+      }
     }
     return pages;
   });

@@ -17,6 +17,11 @@ eleventyComputed:
   </span>
 </div>
 
+{% set filterAuthors = collections.filmsAuthors %}
+{% set filterAllUrl = "/films/" %}
+{% set filterAllCount = pager.totalItems %}
+{% include "partials/author-filter.njk" %}
+
 <div class="posts-grid">
   {% for post in pager.items %}
     {% include "partials/post-card.njk" %}
