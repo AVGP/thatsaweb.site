@@ -1,0 +1,30 @@
+{% if pager.totalPages > 1 %}
+<nav class="pagination" aria-label="Pagination">
+  <div class="pagination-controls">
+    {% if pager.previousUrl %}
+      <a href="{{ pager.previousUrl }}" class="btn pagination-btn wobble-hover">← Newer</a>
+    {% else %}
+      <span class="btn pagination-btn pagination-disabled" aria-disabled="true">← Newer</span>
+    {% endif %}
+
+    <div class="pagination-pages">
+      {% for p in pager.pageUrls %}
+        {% if p.isCurrent %}
+          <span class="pagination-num active" aria-current="page">{{ p.number }}</span>
+        {% else %}
+          <a href="{{ p.url }}" class="pagination-num">{{ p.number }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if pager.nextUrl %}
+      <a href="{{ pager.nextUrl }}" class="btn pagination-btn wobble-hover">Older →</a>
+    {% else %}
+      <span class="btn pagination-btn pagination-disabled" aria-disabled="true">Older →</span>
+    {% endif %}
+  </div>
+  <div class="pagination-status">
+    PAGE {{ pager.pageNumber }} OF {{ pager.totalPages }}
+  </div>
+</nav>
+{% endif %}

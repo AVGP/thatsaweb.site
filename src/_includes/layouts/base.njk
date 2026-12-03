@@ -32,11 +32,12 @@
         <h1><a href="/" style="color: var(--ink-black); background: none; text-shadow: var(--drift-both);">THAT'S A WEBSITE</a></h1>
         <span class="header-tagline">The Whimsical Adventures of some old web surfers</span>
       </div>
-      <nav>
-        <a href="/" class="nav-link {% if page.url == '/' %}active{% endif %}">Home</a>
-        <a href="/books/" class="nav-link {% if page.url == '/books/' %}active{% endif %}">Books</a>
-        <a href="/films/" class="nav-link {% if page.url == '/films/' %}active{% endif %}">Films</a>
-        <a href="/places/" class="nav-link {% if page.url == '/places/' %}active{% endif %}">Places</a>
+      <nav class="site-nav">
+        <a href="/" class="nav-link {% if page.url == '/' or (page.url and page.url.startsWith('/page/')) %}active{% endif %}">Home</a>
+        <a href="/books/" class="nav-link {% if page.url and page.url.startsWith('/books/') %}active{% endif %}">Books</a>
+        <a href="/films/" class="nav-link {% if page.url and page.url.startsWith('/films/') %}active{% endif %}">Films</a>
+        <a href="/places/" class="nav-link {% if page.url and page.url.startsWith('/places/') %}active{% endif %}">Places</a>
+        <a href="/authors/" class="nav-link {% if page.url and page.url.startsWith('/authors/') %}active{% endif %}">Authors</a>
       </nav>
     </header>
 

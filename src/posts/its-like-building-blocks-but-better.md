@@ -4,8 +4,10 @@ date: 2026-07-18
 description: A diary entry from the year 2001, written by a 12-year-old who was very excited about computers.
 tags:
   - time-capsule
-author: Martin (age 12)
+author: Martin
 ---
+
+(Martin, age 12)
 
 Dear diary,
 

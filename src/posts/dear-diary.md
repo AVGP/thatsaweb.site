@@ -4,8 +4,10 @@ date: 2026-07-18
 description: A diary entry from the year 2000, written by a 12-year-old who was very sure about the future.
 tags:
   - time-capsule
-author: Eva (age 12)
+author: Eva
 ---
+
+(Eva, age 12)
 
 Dear Diary,
 

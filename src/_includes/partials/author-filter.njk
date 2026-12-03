@@ -1,0 +1,13 @@
+{% if collections.authors and collections.authors.length > 0 %}
+<div class="author-filter" role="navigation" aria-label="Filter by author">
+  <span class="author-filter-label">FILTER BY AUTHOR:</span>
+  <div class="author-filter-list">
+    <a href="/" class="author-pill {% if not activeAuthorSlug %}active{% endif %}">All ({{ collections.posts | length }})</a>
+    {% for author in collections.authors %}
+      <a href="{{ author.url }}" class="author-pill {% if activeAuthorSlug == author.slug %}active{% endif %}">
+        {{ author.name }} ({{ author.postCount }})
+      </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

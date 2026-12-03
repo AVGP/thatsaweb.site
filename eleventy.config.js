@@ -2,6 +2,77 @@ import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import markdownItAttrs from 'markdown-it-attrs';
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 
+const PAGE_SIZE = 10;
+
+function slugifyAuthor(name) {
+  return String(name || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function paginateItems(items, pageSize, baseUrl, extra = {}) {
+  const sorted = [...items].reverse();
+  const totalItems = sorted.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const prefix = baseUrl === "/" ? "" : baseUrl.replace(/\/$/, "");
+
+  const urls = Array.from({ length: totalPages }, (_, i) =>
+    i === 0 ? baseUrl : `${prefix}/page/${i + 1}/`
+  );
+
+  return urls.map((url, i) => ({
+    ...extra,
+    items: sorted.slice(i * pageSize, (i + 1) * pageSize),
+    pageNumber: i + 1,
+    totalPages,
+    totalItems,
+    url,
+    previousUrl: i > 0 ? urls[i - 1] : null,
+    nextUrl: i < totalPages - 1 ? urls[i + 1] : null,
+    pageUrls: urls.map((pageUrl, idx) => ({
+      number: idx + 1,
+      url: pageUrl,
+      isCurrent: idx === i,
+    })),
+  }));
+}
+
+function getAuthorsList(collectionApi) {
+  const posts = collectionApi.getFilteredByTag("posts");
+  const authorMap = new Map();
+
+  for (const post of posts) {
+    const rawAuthor = post.data.author;
+    if (!rawAuthor) continue;
+
+    const names = Array.isArray(rawAuthor) ? rawAuthor : [rawAuthor];
+    for (const entry of names) {
+      const name = String(entry || "").trim();
+      if (!name) continue;
+      const slug = slugifyAuthor(name);
+      if (!slug) continue;
+
+      if (!authorMap.has(slug)) {
+        authorMap.set(slug, {
+          name,
+          slug,
+          url: `/authors/${slug}/`,
+          posts: [],
+        });
+      }
+      authorMap.get(slug).posts.push(post);
+    }
+  }
+
+  return Array.from(authorMap.values()).sort((a, b) =>
+    a.name.localeCompare(b.name, "en", { sensitivity: "base" })
+  );
+}
+
 export default function(eleventyConfig) {
   // Passthrough copy for stylesheets and assets
   eleventyConfig.addPassthroughCopy("src/css");
@@ -20,6 +91,55 @@ export default function(eleventyConfig) {
       day: 'numeric',
       timeZone: 'UTC' // Keep date formatting consistent without timezone shifts
     });
+  });
+
+  // Author slug filter for links
+  eleventyConfig.addFilter("authorSlug", (authorName) => slugifyAuthor(authorName));
+
+  // Paginated collections (10 posts per page)
+  eleventyConfig.addCollection("postsPages", (collectionApi) => {
+    return paginateItems(collectionApi.getFilteredByTag("posts"), PAGE_SIZE, "/");
+  });
+
+  eleventyConfig.addCollection("booksPages", (collectionApi) => {
+    return paginateItems(collectionApi.getFilteredByTag("books"), PAGE_SIZE, "/books/");
+  });
+
+  eleventyConfig.addCollection("filmsPages", (collectionApi) => {
+    return paginateItems(collectionApi.getFilteredByTag("films"), PAGE_SIZE, "/films/");
+  });
+
+  eleventyConfig.addCollection("placesPages", (collectionApi) => {
+    return paginateItems(collectionApi.getFilteredByTag("places"), PAGE_SIZE, "/places/");
+  });
+
+  // Authors directory collection
+  eleventyConfig.addCollection("authors", (collectionApi) => {
+    return getAuthorsList(collectionApi).map((author) => ({
+      name: author.name,
+      slug: author.slug,
+      url: author.url,
+      postCount: author.posts.length,
+      latestDate: author.posts.length
+        ? author.posts[author.posts.length - 1].date
+        : null,
+    }));
+  });
+
+  // Paginated author pages (10 posts per page per author)
+  eleventyConfig.addCollection("authorPages", (collectionApi) => {
+    const authors = getAuthorsList(collectionApi);
+    const pages = [];
+    for (const author of authors) {
+      pages.push(
+        ...paginateItems(author.posts, PAGE_SIZE, author.url, {
+          authorName: author.name,
+          authorSlug: author.slug,
+          authorUrl: author.url,
+        })
+      );
+    }
+    return pages;
   });
 
 eleventyConfig.amendLibrary("md", (mdLib) => {

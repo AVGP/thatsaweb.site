@@ -22,7 +22,7 @@ layout: layouts/base.njk
     <div class="post-header-meta">
       <span class="post-date">Printed: {{ date | postDate }}</span>
       {% if author %}
-        <span class="post-author">By: {{ author }}</span>
+        <span class="post-author">By: <a href="/authors/{{ author | authorSlug }}/">{{ author }}</a></span>
       {% endif %}
     </div>
   </div>
