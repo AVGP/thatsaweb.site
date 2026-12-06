@@ -45,7 +45,8 @@ Suddenly he's also dimly lit - focusing his eyes on something in our direction. 
 
 Our protagonist is basically powerless - he has to visit, like staring onto a staged play, whatever happens.
 
-![The stage full of action, we're notably not part of it](https://theasc.com/wp-content/uploads/2026/04/Rear-Window-Lisa-gets-Caught.jpg)
+![The stage full of action, we're notably not part of it](/images/Rear-Window-Lisa-gets-Caught.jpg)
+(Source: https://theasc.com/wp-content/uploads/2026/04/Rear-Window-Lisa-gets-Caught.jpg)
 
 Often times we're only hearing something or seeing the reflection or reaction from our protagonist, rather than seeing the action directly.
 
