@@ -30,7 +30,8 @@ When I hear people mention "AI", I have to be careful not to throw up in my mout
 
 Well, when I saw this trailer and they carefully _avoided_ saying it, but basically hinting at it from ~8 seconds after the start of the trailer, I was cautiously hopeful there might be subtlety here. Not the usual _tech dystopia_, but an actual story. A reasonable observation of the present and a realistic warning of a (maybe, unfortunately, not so distant) future.
 
-We're thrown into it without much previous exposition. Me likey. We start vague and absurd.
+We're thrown into it without much previous exposition. Me likey. We start vague and absurd. A man from the future arrives at a diner, struggling to get people's attention. It's his 117th attempt on what's going to be the plot of the rest of the film. Off we go!
+
 Then we're seeing the reality of everyday education. With a few overtones that are freaky, unsettling. And then turn into the absurd.
 
 What I found unnerving: The absurd bits are _very_ absurd once you pause and think about it. But in context, they seem reasonable, logical. Inconvenient, but no longer absurd. This fits things we see everyday. Isn't it absurd, objectively speaking, that many of us invest energy, time and money to commute to an office where we sit (with noise-cancelling headphones on, because open office spaces are loud) to type things into computers connected to the internet. Like the ones we have at home? And yet, we accept is as logical and reasonable.
@@ -47,13 +48,19 @@ You show them through _subtle_ exaggerations of the present where we are and whe
 
 ![The group before the final push](https://static0.colliderimages.com/wordpress/wp-content/uploads/2026/01/mcdgolu_ec046-1.jpg?q=70&fit=contain&w=750&h=422&dpr=1)
 
-Sure, haha, funny. But also tired. Blergh.
+Sure, haha, funny. But also tired. Blergh. Or... is it? Wait, waaaait.
+
+> "Make no mistake, the AI's gonna try to give you everything you ever wanted. Constant distraction, memorable characters, challenges and obstacles to overcome, exciting stakes that matter, **and a satisfying ending.**"
+>
+> — The Man From The Future
+
+Emphasis is mine. Keep that in mind for a moment.
 
 ## The ending
 
 The end is pretty good, though. There were a few twists we've seen until and including the final challenge. And right before the credits roll, it gives us another twist, subtle first, then loud and shrill....and then it wraps.
 
-I think of the end as more than just the twist. It leaves something lingering with me. It is a warning in itself and there _might_ be just one more layer there, one that wraps it around to our protagonist. What if... what if the snowy situation that is the premise of the start and follows him to the end... isn't what he - and we - think it is? I'll leave it at that, not to spoil the fun. It's also not confirmed anywhere, that this extra layer exists. Something the protagonist said makes me think it is, but I might be overinterpreting here. After all _it gives us exactly what we want - challenges, obstacles, a story_.
+I think of the end as more than just the twist. It leaves something lingering with me. It is a warning in itself and there _might_ be just one more layer there, one that wraps it around to our protagonist. What if... what if the snowy situation that is the premise of the start and follows him to the end... isn't what he - and we - think it is? I'll leave it at that, not to spoil the fun. It's also not confirmed anywhere, that this extra layer exists. Something the protagonist said makes me think it is, but I might be overinterpreting here. After all _it gives us exactly what we want - challenges, obstacles, a story_. And it looked like a _satisfying ending_ at first.
 
 ## The thoughts it left me with
 
@@ -79,4 +86,4 @@ A quote from our protagonist really, _really_ stuck:
 
 > "Progress is only progress if it makes things better. Otherwise, it's a mistake."
 >
-> — The Man From The Future (Sam Rockwell's character, the protagonist)
+> — The Man From The Future
