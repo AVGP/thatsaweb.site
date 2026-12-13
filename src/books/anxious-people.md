@@ -45,7 +45,7 @@ Throughout the book, we get a fun glimpse into the chaos of the present only to 
 But throughout the book, the stories all find a new focal point - and a surprising one: A bridge.
 It ties together the many paths we've followed - it provides us with a point where all of them meet, where decisions were made, where thoughts wander to.
 
-And as the many paths converge, new details come to light, even more surprises and twists. Things get messy. There is no clear hero or villain, it's complicated. Exactly like live itself is.
+And as the many paths converge, new details come to light, even more surprises and twists. Things get messy. There is no clear hero or villain, it's complicated. Exactly like life itself is.
 
 ## Life seems complicated, but full of beauty
 
@@ -53,6 +53,6 @@ It comes to a beautiful conclusion, not without a tragic note, of course - I've 
 But it shows that when we choose to face life, choose humanity and focus on the simple truths in life, we come out stronger.
 
 With a bunch of things in my own life, I found myself relating to a bunch of the protagonist a lot, then not as much at other times throughout the book.
-Just like life meanders and throws us onto the banks lef and right, has us thrust through rapids and linger in the slower bends.
+Just like life meanders and throws us onto the banks left and right, has us thrust through rapids and linger in the slower bends.
 
 This book is surprising, complex and mixes tragedy with comedy in fascinating ways - but the mix turns out great.
