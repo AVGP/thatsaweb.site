@@ -1,7 +1,7 @@
 ---
 title: Roofman
 date: 2026-11-12
-description: 
+description: When a misfit uses his smarts but fails to reflect on his own lies and decisions, people get hurt.
 tags:
   - crime
   - comedy

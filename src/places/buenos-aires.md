@@ -1,7 +1,7 @@
 ---
 title: Buenos Aires
 date: 2026-02-27
-description: 
+description: A colorful metropolis on the ocean shore that contains multitudes.
 tags:
   - urban
   - street art

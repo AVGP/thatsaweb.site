@@ -1,7 +1,7 @@
 ---
 title: Good Luck, Have Fun, Don't die
 date: 2026-12-10
-description: 
+description: A sci-fi action comedy that hits deep
 tags:
   - scifi
   - comedy
